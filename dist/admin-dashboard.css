@@ -2875,3 +2875,67 @@ body.account-workspace[data-theme="dark"] #duplicate-project-dialog .duplicate-p
 @media(prefers-reduced-motion:reduce){
  #duplicate-project-dialog .duplicate-project-actions button{transition:none}
 }
+
+/* Publication confirmation actions: consistent button sizing and centered icon/text. */
+#publish-project-dialog .publish-confirm-actions{
+ display:flex;
+ align-items:stretch;
+ justify-content:flex-end;
+ gap:10px;
+}
+#publish-project-dialog .publish-confirm-actions button{
+ box-sizing:border-box;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ flex:0 0 132px;
+ width:132px;
+ min-width:132px;
+ min-height:44px;
+ height:44px;
+ margin:0;
+ padding:0 14px;
+ line-height:1.2;
+ text-align:center;
+ white-space:nowrap;
+}
+#publish-project-dialog .publish-confirm-actions button .ui-action-icon{
+ display:block;
+ flex:0 0 16px;
+ width:16px;
+ height:16px;
+ margin:0;
+ vertical-align:middle;
+}
+#publish-project-dialog .publish-confirm-actions button:focus-visible{
+ outline:3px solid #80b8f2;
+ outline-offset:3px;
+}
+@media(max-width:520px){
+ #publish-project-dialog{
+  width:calc(100vw - 24px);
+  max-width:470px;
+  padding:24px 20px;
+ }
+ #publish-project-dialog .publish-confirm-actions{
+  display:flex;
+  flex-direction:column-reverse;
+  align-items:stretch;
+  gap:9px;
+ }
+ #publish-project-dialog .publish-confirm-actions button{
+  flex:0 0 46px;
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  height:46px;
+ }
+}
+@media(max-width:360px){
+ #publish-project-dialog{padding:21px 16px}
+ #publish-project-dialog .publish-confirm-actions{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ #publish-project-dialog .publish-confirm-actions button{transition:none}
+}
