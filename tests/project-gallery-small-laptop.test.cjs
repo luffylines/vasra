@@ -22,3 +22,13 @@ test('Public project gallery similarly preserves close button and image on lapto
  assert.match(html,/id="lightbox-close"/);
  assert.match(html,/id="lightbox-image"/);
 });
+
+test('public project lightbox fits narrow mobile screens without clipping its title or image',()=>{
+ const css=read('dist/portal.css'),html=read('dist/projects.html');
+ assert.match(css,/#image-lightbox\[open\] \.lightbox-toolbar\{[\s\S]*grid-template-columns:minmax\(0,1fr\) auto auto/);
+ assert.match(css,/#image-lightbox\[open\] \.lightbox-toolbar strong\{[\s\S]*min-width:0!important/);
+ assert.match(css,/#image-lightbox\[open\] \.lightbox-view img\{[\s\S]*width:100%!important/);
+ assert.match(css,/#image-lightbox\[open\] \.lightbox-view img\{[\s\S]*object-fit:contain!important/);
+ assert.match(css,/@media\(max-width:360px\)/);
+ assert.match(html,/portal\.css\?v=20261130-mobile-lightbox-fit-v1/);
+});
