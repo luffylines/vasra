@@ -70,3 +70,13 @@ test('Project delete is blocked for monthly financial reports',()=>{
  assert.match(sql,/position BETWEEN 0 AND 11/);
  assert.match(sql,/requested_count>12/);
 });
+
+test('project cover photo and title both open the same project detail dialog',()=>{
+ assert.match(publicApp,/class="project-cover-trigger" data-id=/);
+ assert.match(publicApp,/class="project-title-trigger" data-id=/);
+ assert.match(publicApp,/const button=e\\.target\\.closest\\('\[data-id\]'\)/);
+ const css=fs.readFileSync(path.join(dist,'portal.css'),'utf8');
+ assert.match(css,/\\.project-cover-trigger/);
+ assert.match(css,/\\.project-title-trigger/);
+ assert.match(css,/focus-visible/);
+});
