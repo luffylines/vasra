@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS vasra.sk_meeting_documents (
  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  CONSTRAINT sk_meeting_documents_unique UNIQUE(document_type,year,drive_file_id),
  CONSTRAINT sk_meeting_documents_drive_url CHECK(
-  drive_url ~ '^https://drive\\.google\\.com/(file/d/|open\\?id=)[A-Za-z0-9_-]+'
+  drive_url ~ '^https://drive[.]google[.]com/(file/d/|open[?]id=)[A-Za-z0-9_-]+'
  )
 );
 CREATE INDEX IF NOT EXISTS sk_meeting_documents_public_idx
@@ -81,7 +81,7 @@ BEGIN
    OR coalesce(payload->>'year','') !~ '^20[0-9]{2}$'
    OR length(title_value) NOT BETWEEN 3 AND 180 OR length(desc_value)>1200
    OR length(url_value) NOT BETWEEN 35 AND 1500
-   OR url_value !~ '^https://drive\\.google\\.com/(file/d/|open\\?id=)[A-Za-z0-9_-]+'
+   OR url_value !~ '^https://drive[.]google[.]com/(file/d/|open[?]id=)[A-Za-z0-9_-]+'
   THEN RETURN jsonb_build_object('error',400); END IF;
   year_value=(payload->>'year')::integer;
   file_id=coalesce(nullif(payload->>'file_id',''),substring(url_value from '/file/d/([A-Za-z0-9_-]+)'),substring(url_value from '[?&]id=([A-Za-z0-9_-]+)'));
