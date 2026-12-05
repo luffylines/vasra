@@ -17,7 +17,23 @@
 .minutes-empty .symbol{font-size:2rem;margin-bottom:12px}
 .minutes-empty h2{margin:0 0 8px}.minutes-empty p{max-width:620px;margin:0 auto;color:var(--muted,#64748b);line-height:1.7}
 </style>
-</head>
+<style>
+.minutes-library{display:grid;gap:18px;margin:22px 0 34px}.minutes-library-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;padding:20px;background:var(--card,#fff);border:1px solid rgba(100,116,139,.2);border-radius:16px}
+.minutes-section-kicker{font-size:10px;font-weight:850;letter-spacing:.14em;color:#6385ac}.minutes-library-head h2{margin:5px 0;color:var(--text,#173c6d);font-size:clamp(19px,3vw,25px)}.minutes-library-head p{margin:0;color:var(--muted,#64748b);font-size:12px;line-height:1.6}
+.minutes-year-tabs{display:flex;gap:7px;flex-wrap:wrap}.minutes-year-tabs button{border:1px solid #c9d9ec;background:#f4f8fe;color:#315b89;border-radius:9px;padding:9px 13px;font-size:11px;font-weight:800;cursor:pointer}.minutes-year-tabs button[aria-pressed=true]{background:#245ca7;color:white;border-color:#245ca7}
+.minutes-doc-section{background:var(--card,#fff);border:1px solid rgba(100,116,139,.2);border-radius:16px;padding:clamp(16px,3vw,24px)}
+.minutes-doc-heading{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(100,116,139,.2);margin-bottom:12px}.minutes-doc-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eaf2ff;color:#285e9f;font-size:23px}.minutes-doc-heading h2{margin:0;color:var(--text,#173c6d);font-size:18px}.minutes-doc-heading p{margin:4px 0 0;color:var(--muted,#64748b);font-size:11px}
+.minutes-doc-list{display:grid;gap:9px}.minutes-doc-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px;border:1px solid rgba(100,116,139,.2);border-radius:11px;background:rgba(100,116,139,.035)}.minutes-doc-row h3{margin:0 0 4px;color:var(--text,#173c6d);font-size:13px;line-height:1.45}.minutes-doc-row p{margin:0;color:var(--muted,#64748b);font-size:11px;line-height:1.55}.minutes-doc-row small{display:block;margin-bottom:5px;color:#6d8bad;font-size:9px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.minutes-doc-open{flex-shrink:0;text-decoration:none;border:1px solid #c8d9ee;background:#f2f7ff;color:#285c98;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:850}.minutes-loading,.minutes-no-records{padding:18px;text-align:center;color:var(--muted,#64748b);font-size:12px}
+html[data-theme=dark] body.portal-refresh:has(.minutes-library) .minutes-library-head,html[data-theme=dark] body.portal-refresh:has(.minutes-library) .minutes-doc-section{background:#142943;border-color:#385474}
+html[data-theme=dark] body.portal-refresh:has(.minutes-library) :is(.minutes-library-head h2,.minutes-doc-heading h2,.minutes-doc-row h3){color:#edf5ff}
+html[data-theme=dark] body.portal-refresh:has(.minutes-library) :is(.minutes-library-head p,.minutes-doc-heading p,.minutes-doc-row p,.minutes-loading,.minutes-no-records){color:#c0d1e5}
+html[data-theme=dark] body.portal-refresh:has(.minutes-library) .minutes-doc-row{background:#192f4a;border-color:#3b5676}
+html[data-theme=dark] body.portal-refresh:has(.minutes-library) .minutes-doc-icon{background:#25466b;color:#d9eaff}
+html[data-theme=dark] body.portal-refresh:has(.minutes-library) .minutes-doc-open{background:#294b72;border-color:#52749b;color:#f1f7ff}
+html[data-theme=dark] body.portal-refresh:has(.minutes-library) .minutes-year-tabs button{background:#1d3552;border-color:#476486;color:#e0edfc}
+html[data-theme=dark] body.portal-refresh:has(.minutes-library) .minutes-year-tabs button[aria-pressed=true]{background:#316db9;border-color:#528bd0;color:#fff}
+@media(max-width:600px){.minutes-doc-row{align-items:flex-start;flex-direction:column}.minutes-doc-open{width:100%;text-align:center;box-sizing:border-box}.minutes-library-head{align-items:stretch}.minutes-year-tabs button{flex:1}}
+</style></head>
 <body class="portal-refresh">
 <header class="site-header">
 <a class="brand" href="./"><span class="sk-logo"><img src="./sk%20logo.jpg" alt="SK Vasra logo"></span><span>SK VASRA<small>Sangguniang Kabataan Vasra</small></span></a>
@@ -27,8 +43,13 @@
 <main class="portal-main">
 <div class="page-top"><span>SK Vasra <span class="slash">/</span> <b>SK Minutes of the Meetings</b></span><span class="location-tag">Barangay Vasra</span></div>
 <section class="minutes-hero"><span class="eyebrow">OFFICIAL MEETING RECORDS · SK VASRA</span><h1>SK Minutes of the <em>Meetings</em></h1><p>Opisyal na tala ng mga pagpupulong ng Sangguniang Kabataan ng Barangay Vasra. Dito ilalathala ang mga minutes na aprubado para sa public viewing.</p></section>
-<section class="minutes-empty" aria-live="polite"><div class="symbol" aria-hidden="true">▤</div><h2>Wala pang nailalathalang meeting minutes</h2><p>Sa ngayon, wala pang opisyal na minutes na available para makita rito. Balikan ang pahinang ito kapag may na-review at nailathalang dokumento na.</p></section>
+<section class="minutes-library" aria-label="Official meeting minutes and SK resolutions">
+ <div class="minutes-library-head"><div><span class="minutes-section-kicker">OFFICIAL DOCUMENT LIBRARY</span><h2>Mga Opisyal na Dokumento</h2><p>Piliin ang taon at hanapin ang inilathalang Minutes of the Meetings at SK Resolutions.</p></div>
+ <div class="minutes-year-tabs" id="minutes-year-tabs" role="group" aria-label="Filter documents by year"><button type="button" data-year="all" aria-pressed="true">All Years</button><button type="button" data-year="2024" aria-pressed="false">2024</button><button type="button" data-year="2025" aria-pressed="false">2025</button><button type="button" data-year="2026" aria-pressed="false">2026</button></div></div>
+ <section class="minutes-doc-section"><div class="minutes-doc-heading"><span class="minutes-doc-icon">▤</span><div><h2>Minutes of the Meetings</h2><p>Official records of SK Council meetings and sessions.</p></div></div><div id="minutes-list" class="minutes-doc-list" aria-live="polite"><p class="minutes-loading">Loading published minutes…</p></div></section>
+ <section class="minutes-doc-section"><div class="minutes-doc-heading"><span class="minutes-doc-icon">§</span><div><h2>SK Resolutions</h2><p>Official resolutions approved by the Sangguniang Kabataan.</p></div></div><div id="resolutions-list" class="minutes-doc-list" aria-live="polite"><p class="minutes-loading">Loading published resolutions…</p></div></section>
+</section>
 <footer class="portal-footer"><span>© 2026 SK Vasra</span><span>#ArangkadaKabataangVasra</span></footer>
 </main>
-<script src="./common.js"></script><script src="./shell.js?v=20261205-sidebar-v2"></script>
+<script src="./common.js"></script><script src="./shell.js?v=20261205-sidebar-v2"></script><script src="./sk-minutes-public.js?v=20261206-v1"></script>
 </body></html>
