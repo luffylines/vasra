@@ -70,6 +70,10 @@
     {
       "source": "/achievements",
       "destination": "/achievements.html"
+    },
+    {
+      "source": "/full-disclosure",
+      "destination": "/transparency.html"
     }
   ],
   "redirects": [
@@ -96,11 +100,6 @@
     {
       "source": "/contacts.html",
       "destination": "/contacts",
-      "permanent": true
-    },
-    {
-      "source": "/transparency.html",
-      "destination": "/transparency",
       "permanent": true
     },
     {
@@ -146,6 +145,16 @@
     {
       "source": "/achievements.html",
       "destination": "/achievements",
+      "permanent": true
+    },
+    {
+      "source": "/transparency",
+      "destination": "/full-disclosure",
+      "permanent": true
+    },
+    {
+      "source": "/transparency.html",
+      "destination": "/full-disclosure",
       "permanent": true
     }
   ],
