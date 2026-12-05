@@ -859,3 +859,26 @@ html[data-theme="dark"] body.kk-body :is(.kk-school-list,.kk-address-list,[role=
   min-height:44px;font-size:16px!important;max-width:100%;
  }
 }
+
+
+/* SK Minutes of the Meetings — complete public dark-mode coverage. */
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero){
+ --line:#354d70;--muted:#b7cbe7;color:#e8f1ff;background:#0c1629;
+}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .portal-main{color:#e8f1ff}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-hero{
+ background:radial-gradient(ellipse at 100% 0,#315b8a55,transparent 60%),linear-gradient(120deg,#10233d,#18385e);
+ border:1px solid #3b5b82;box-shadow:0 16px 38px #020b1b55;color:#f2f7ff;
+}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-hero .eyebrow{color:#c4dcff}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-hero h1{color:#f5f8ff}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-hero h1 em{color:#a9ceff}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-hero p{color:#d2e2f7}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-empty{
+ background:#172943!important;border:1px solid #405b7d;color:#edf5ff;
+ box-shadow:0 10px 28px #020b1b45;
+}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-empty .symbol{color:#a9ccf8}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-empty h2{color:#f2f7ff}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .minutes-empty p{color:#bfd0e7}
+html[data-theme="dark"] body.portal-refresh:has(.minutes-hero) .portal-footer{color:#aebfda;border-color:#344c6d}
