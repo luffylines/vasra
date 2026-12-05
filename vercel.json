@@ -8,6 +8,10 @@
       "destination": "/api/index?__path=:path*"
     },
     {
+      "source": "/sk-minutes",
+      "destination": "/sk-minutes.html"
+    },
+    {
       "source": "/current-project/:service",
       "destination": "/index.html"
     },
@@ -72,6 +76,11 @@
     {
       "source": "/account.html",
       "destination": "/account",
+      "permanent": true
+    },
+    {
+      "source": "/sk-minutes.html",
+      "destination": "/sk-minutes",
       "permanent": true
     },
     {
