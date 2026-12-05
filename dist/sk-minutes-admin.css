@@ -52,3 +52,63 @@ body.account-workspace[data-theme=dark] .skminutes-row-actions button.danger{bac
 body.account-workspace[data-theme=dark] .skminutes-toolbar .primary,body.account-workspace[data-theme=dark] .skminutes-import-actions .primary,body.account-workspace[data-theme=dark] .skminutes-form-actions .primary{background:#316db9;border-color:#4c85ca;color:#fff}
 @media(max-width:850px){.skminutes-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.skminutes-fields{grid-template-columns:1fr 120px}}
 @media(max-width:560px){.skminutes-row{align-items:flex-start;flex-direction:column}.skminutes-row-actions{justify-content:flex-start}.skminutes-filters{grid-template-columns:1fr 1fr}.skminutes-fields{grid-template-columns:1fr}.skminutes-fields .wide{grid-column:auto}.skminutes-form-actions{justify-content:stretch}.skminutes-form-actions button{flex:1}.skminutes-toolbar button{width:100%}}
+
+/* Consistent action-button sizing and vertical alignment */
+#panel-sk-minutes .skminutes-import-actions,
+#panel-sk-minutes .skminutes-form-actions{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+#panel-sk-minutes .skminutes-import-actions button,
+#panel-sk-minutes .skminutes-form-actions button{
+ box-sizing:border-box;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:44px;
+ height:44px;
+ padding:0 18px;
+ margin:0;
+ line-height:1;
+ vertical-align:middle;
+ white-space:nowrap;
+ flex:0 0 auto;
+}
+#panel-sk-minutes .skminutes-import-actions{
+ justify-content:flex-end;
+}
+#panel-sk-minutes .skminutes-form-actions{
+ justify-content:flex-end;
+}
+#panel-sk-minutes .skminutes-publish{
+ display:inline-flex;
+ align-items:center;
+ min-height:44px;
+ line-height:1.35;
+ margin:0 auto 0 0;
+}
+#panel-sk-minutes .skminutes-publish input{
+ flex:0 0 17px;
+ margin:0;
+}
+@media(max-width:560px){
+ #panel-sk-minutes .skminutes-import-actions,
+ #panel-sk-minutes .skminutes-form-actions{
+  align-items:stretch;
+  gap:8px;
+ }
+ #panel-sk-minutes .skminutes-import-actions button,
+ #panel-sk-minutes .skminutes-form-actions button{
+  min-height:44px;
+  height:44px;
+  padding:0 12px;
+ }
+ #panel-sk-minutes .skminutes-form-actions{
+  flex-wrap:wrap;
+ }
+ #panel-sk-minutes .skminutes-publish{
+  flex:1 0 100%;
+  min-height:32px;
+ }
+}
