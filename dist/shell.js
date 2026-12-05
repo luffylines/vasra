@@ -8,7 +8,7 @@
   {part:'youth-leaders',key:'leaders',label:'SK Council',icon:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'},
   {part:'sk-resolutions',key:'resolutions',label:'SK Resolutions',icon:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12h8M8 16h8"/>'},
   {part:'sk-minutes',key:'minutes',label:'SK Minutes of the Meetings',icon:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h4M9 12h7M9 16h7M9 8h2"/>'},
-  {part:'transparency',key:'disclosure',label:'SK Full Disclosure Policy Board',icon:'<path d="M12 3 3 7v6c0 5 3 8 9 9 6-1 9-4 9-9V7L12 3Z"/><path d="m8 12 3 3 5-6"/>'},
+  {part:'full-disclosure',key:'disclosure',label:'SK Full Disclosure Policy Board',icon:'<path d="M12 3 3 7v6c0 5 3 8 9 9 6-1 9-4 9-9V7L12 3Z"/><path d="m8 12 3 3 5-6"/>'},
   {part:'achievements',key:'awards',label:'Achievements and Awards',icon:'<path d="M8 21h8m-4-4v4M7 4h10v6a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/>'},
   {part:'contacts',key:'contacts',label:'Contacts',icon:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/>'},
  ];
@@ -24,7 +24,7 @@
   if(target.endsWith('/youth-leaders')||target.endsWith('/youth-leaders.html'))return 'leaders';
   if(target.endsWith('/achievements')||target.endsWith('/achievements.html'))return 'awards';
   if(target.endsWith('/contacts')||target.endsWith('/contacts.html'))return 'contacts';
-  if(target.endsWith('/transparency')||target.endsWith('/transparency.html'))return 'disclosure';
+  if(target.endsWith('/full-disclosure')||target.endsWith('/transparency')||target.endsWith('/transparency.html'))return 'disclosure';
   if(target.endsWith('/sk-minutes')||target.endsWith('/sk-minutes.html'))return 'minutes';
   if(target.endsWith('/sk-resolutions')||target.endsWith('/sk-resolutions.html'))return 'resolutions';
   if(target.endsWith('/index.html')||target.endsWith('/'))return 'home';
