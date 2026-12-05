@@ -7,7 +7,7 @@
  const message=(text,error=false)=>{const el=$('skminutes-message');el.textContent=text||'';el.dataset.kind=error?'error':'success';if(text)window.showVasraToast?.(text,error?'error':'success');};
  const validDriveUrl=value=>{
   try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='drive.google.com'&&!u.username&&!u.password&&
-   (/^\\/file\\/d\\/[A-Za-z0-9_-]+/.test(u.pathname)||(u.pathname==='/open'&&/^[A-Za-z0-9_-]+$/.test(u.searchParams.get('id')||'')));}
+   (/^\/file\/d\/[A-Za-z0-9_-]+/.test(u.pathname)||(u.pathname==='/open'&&/^[A-Za-z0-9_-]+$/.test(u.searchParams.get('id')||'')));}
   catch{return false;}
  };
  const form=$('skminutes-form');
