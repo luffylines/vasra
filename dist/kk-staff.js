@@ -548,7 +548,7 @@
    await refresh();
    status(result.storage_cleanup_pending
     ?'KK profile successfully deleted. Private ID file cleanup is still pending.'
-    :'KK profile successfully deleted. The account and related records have been removed.',!!result.storage_cleanup_pending,!result.storage_cleanup_pending);
+    :'KK profile successfully deleted. The account and related records have been removed.',false,true);
   }catch(error){
    $('#kk-delete-dialog-status').textContent='Hindi nabura ang account: '+String(error.message||'Unknown error');
   }finally{validateDelete();}
