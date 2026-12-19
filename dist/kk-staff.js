@@ -530,9 +530,9 @@
   const target=$('#kk-delete-submit'),member=members.find(m=>m.id===pendingDeleteMemberId);
   if(!member||target.disabled)return;
   const namelessDraft=member.status==='draft'&&!initials(member).trim();
-  if(!confirm(namelessDraft
-   ?'Final confirmation: Permanently delete this nameless draft KK record and any related data?'
-   :'Final confirmation: Permanently delete '+initials(member)+' and their KK account, points, requests and ID?'))return;
+  if(!confirm('Final confirmation: Permanently delete '+
+   (namelessDraft?'this nameless draft KK record':initials(member))+
+   ' and their KK account, points, requests and ID?'))return;
   target.disabled=true;
   $('#kk-delete-dialog-status').textContent='Securely deleting the selected KK record…';
   try{
