@@ -72,6 +72,20 @@ test('Chairman or authenticated SK officer can delete only after copied unique c
  assert.match(latestSql,/REVOKE ALL ON FUNCTION .*FROM PUBLIC,anon,authenticated/);
  assert.match(latestSql,/GRANT EXECUTE ON FUNCTION .* TO service_role/);
 });
+test('Nameless draft deletion requires a separate phrase and is verified by the database',()=>{
+ const modal=read('dist/account.html');
+ const migration=read('supabase/migrations/20261219090000_allow_authorized_delete_nameless_draft.sql');
+ assert.match(staff,/member\.status==='draft'&&!initials\(member\)\.trim\(\)/);
+ assert.match(staff,/DELETE EMPTY DRAFT/);
+ assert.match(staff,/confirm_empty_draft:namelessDraft/);
+ assert.match(modal,/id="kk-delete-name-label"/);
+ assert.match(handler,/confirm_empty_draft:b\.confirm_empty_draft===true/);
+ assert.match(migration,/target\.status IS DISTINCT FROM 'draft'/);
+ assert.match(migration,/full_name <> ''/);
+ assert.match(migration,/provided IS DISTINCT FROM 'DELETE EMPTY DRAFT'/);
+ assert.match(migration,/nameless_draft',empty_draft_confirmation/);
+ assert.match(migration,/u\.role IN \('sk','chairman'\)/);
+});
 test('Deletion does not leak private Storage path, attempts cleanup and keeps logging',()=>{
  assert.match(db,/async deletePrivate\(path\)/);
  assert.match(db,/\/storage\/v1\/object\/vasra-kk-identity\//);
