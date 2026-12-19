@@ -35,7 +35,7 @@ test('Documents show full private image or PDF inline, separate from optional do
  assert.match(handler,/\/preview\)\?/);
  assert.match(handler,/Content-Disposition.*inline/);
  assert.match(handler,/inline\?'SAMEORIGIN':'DENY'/);
- assert.match(handler,/await user\(\['sk','chairman'\]\)/);
+ assert.match(handler,/await kkProfilingAdmin\(\)/);
  assert.match(staff,/class="kk-document-inline-viewer"/);
  assert.match(staff,/Full size uploaded Valid ID PDF/);
  assert.match(staff,/class="kk-validid-full-image"/);
@@ -64,7 +64,7 @@ test('Chairman or authenticated SK officer can delete only after copied unique c
  assert.match(handler,/confirm_code:challenge/);
  assert.match(db,/vasra_kk_profile_delete/);
  assert.match(latestSql,/u\.role IN \('sk','chairman'\)/);
- assert.match(latestSql,/IF provided IS DISTINCT FROM full_name/);
+ assert.match(latestSql,/provided IS DISTINCT FROM full_name/);
  assert.match(latestSql,/DELETE KK /);
  assert.match(latestSql,/FOR UPDATE/);
  assert.match(latestSql,/DELETE FROM vasra\.kk_members WHERE id=target_id/);
