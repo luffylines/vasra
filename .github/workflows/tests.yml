@@ -28,6 +28,7 @@ on:
   push:
     branches:
       - main
+      - staging/readiness-test
       - fix/kk-rewards-image-showcase-duty-hours-20261027
       - fix/kk-id-logo-centered-header-20261025
       - fix/kk-id-logo-centered-header-20261025
