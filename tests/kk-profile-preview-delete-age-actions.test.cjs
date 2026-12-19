@@ -79,7 +79,7 @@ test('Nameless draft deletion requires a separate phrase and is verified by the 
  assert.match(staff,/DELETE EMPTY DRAFT/);
  assert.match(staff,/confirm_empty_draft:namelessDraft/);
  assert.match(modal,/id="kk-delete-name-label"/);
- assert.match(handler,/confirm_empty_draft:b\.confirm_empty_draft===true/);
+ assert.match(handler,/const namelessDraft=b\.confirm_empty_draft===true/);
  assert.match(migration,/target\.status IS DISTINCT FROM 'draft'/);
  assert.match(migration,/full_name <> ''/);
  assert.match(migration,/provided IS DISTINCT FROM 'DELETE EMPTY DRAFT'/);
