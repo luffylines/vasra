@@ -547,8 +547,8 @@
    selectedMemberId=null;detailTab='profile';editingSection=null;
    await refresh();
    status(result.storage_cleanup_pending
-    ?'KK profile deleted. Private ID file cleanup is still pending.'
-    :'Duplicate KK profile deleted with audit trail and related data removed.',!!result.storage_cleanup_pending);
+    ?'KK profile successfully deleted. Private ID file cleanup is still pending.'
+    :'KK profile successfully deleted. The account and related records have been removed.',!!result.storage_cleanup_pending,!result.storage_cleanup_pending);
   }catch(error){
    $('#kk-delete-dialog-status').textContent='Hindi nabura ang account: '+String(error.message||'Unknown error');
   }finally{validateDelete();}
