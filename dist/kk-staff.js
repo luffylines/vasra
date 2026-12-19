@@ -384,7 +384,13 @@
    const dialog=$('#kk-delete-dialog'),form=$('#kk-delete-confirm-form');
    pendingDeleteMemberId=member.id;
    form.reset();
-   $('#kk-delete-target-name').textContent=initials(member);
+   const namelessDraft=member.status==='draft'&&!initials(member).trim();
+   $('#kk-delete-target-name').textContent=namelessDraft?'Nameless draft record':initials(member);
+   $('#kk-delete-name-label').textContent=namelessDraft
+    ?'3. Type DELETE EMPTY DRAFT to confirm this nameless draft'
+    :'3. Enter the complete KK member name';
+   $('#kk-delete-confirm-name').placeholder=namelessDraft
+    ?'Type DELETE EMPTY DRAFT':'Full name exactly as shown';
    $('#kk-delete-target-id').textContent='KK ID: '+(member.kk_id||'For verification')+
       ' · '+member.id.slice(0,8);
    $('#kk-delete-challenge').value='DELETE KK '+member.id.slice(0,8).toUpperCase();
@@ -503,8 +509,10 @@
  const validateDelete=()=>{
   const member=members.find(m=>m.id===pendingDeleteMemberId),confirmBtn=$('#kk-delete-submit');
   if(!member||!confirmBtn)return;
+  const namelessDraft=member.status==='draft'&&!initials(member).trim();
+  const expectedName=namelessDraft?'DELETE EMPTY DRAFT':initials(member);
   confirmBtn.disabled=$('#kk-delete-confirm-code').value.trim()!==$('#kk-delete-challenge').value||
-   $('#kk-delete-confirm-name').value.trim()!==initials(member)||
+   $('#kk-delete-confirm-name').value.trim()!==expectedName||
    !$('#kk-delete-acknowledge').checked;
  };
  for(const id of ['kk-delete-confirm-code','kk-delete-confirm-name','kk-delete-acknowledge'])
@@ -521,12 +529,18 @@
   validateDelete();
   const target=$('#kk-delete-submit'),member=members.find(m=>m.id===pendingDeleteMemberId);
   if(!member||target.disabled)return;
-  if(!confirm('Final confirmation: Permanently delete '+initials(member)+' and their KK account, points, requests and ID?'))return;
+  const namelessDraft=member.status==='draft'&&!initials(member).trim();
+  if(!confirm('Final confirmation: Permanently delete '+
+   (namelessDraft?'this nameless draft KK record':initials(member))+
+   ' and their KK account, points, requests and ID?'))return;
   target.disabled=true;
   $('#kk-delete-dialog-status').textContent='Securely deleting the selected KK record…';
   try{
    const result=await request('profile-delete',{
-    id:member.id,confirm_name:initials(member),confirm_code:$('#kk-delete-confirm-code').value.trim()
+    id:member.id,
+    confirm_name:namelessDraft?'DELETE EMPTY DRAFT':initials(member),
+    confirm_empty_draft:namelessDraft,
+    confirm_code:$('#kk-delete-confirm-code').value.trim()
    });
    if(result?.ok!==true)throw Error('Deletion was not confirmed by the server.');
    deleteDialog.close();
