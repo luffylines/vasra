@@ -3,7 +3,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const staff=read('dist/kk-staff.js'),account=read('dist/account.js'),css=read('dist/kk-staff.css'),
 handler=read('lib/handler.cjs'),db=read('lib/supabase.cjs'),
-sql=read('supabase/migrations/20261025081500_kk_chairman_confirmed_profile_delete.sql');
+sql=read('supabase/migrations/20261219120000_kk_allow_nameless_draft_delete.sql');
 test('Age uses the actual Manila calendar day, not just current year',()=>{
  const begin=staff.indexOf(' const memberAge='),end=staff.indexOf(' const nameWithAge=',begin);
  assert.ok(begin>0&&end>begin,'Missing date-aware memberAge');
@@ -48,7 +48,7 @@ test('Documents show full private image or PDF inline, separate from optional do
 });
 test('Chairman or authenticated SK officer can delete only after copied unique code and exact name',()=>{
  const modal=read('dist/account.html');
- const latestSql=read('supabase/migrations/20261025192000_kk_officer_confirmed_duplicate_delete.sql');
+ const latestSql=read('supabase/migrations/20261219120000_kk_allow_nameless_draft_delete.sql');
  assert.match(account,/window\.kkStaffRole=user\?\.role\|\|null/);
  assert.match(staff,/\['chairman','sk'\]\.includes\(window\.kkStaffRole\)/);
  assert.match(staff,/data-delete-profile/);
@@ -71,6 +71,17 @@ test('Chairman or authenticated SK officer can delete only after copied unique c
  assert.match(latestSql,/kk_profile_deleted/);
  assert.match(latestSql,/REVOKE ALL ON FUNCTION .*FROM PUBLIC,anon,authenticated/);
  assert.match(latestSql,/GRANT EXECUTE ON FUNCTION .* TO service_role/);
+});
+
+test('Authorized SK staff can delete only nameless draft KK records with explicit phrase and unique code',()=>{
+ assert.match(staff,/member\.status==='draft'&&!initials\(member\)\.trim\(\)/);
+ assert.match(staff,/DELETE EMPTY DRAFT/);
+ assert.match(handler,/confirm_empty_draft:namelessDraft/);
+ assert.match(sql,/profile_status IS DISTINCT FROM 'draft'/);
+ assert.match(sql,/provided IS DISTINCT FROM 'DELETE EMPTY DRAFT'/);
+ assert.match(sql,/empty_draft_confirmation/);
+ assert.match(sql,/DELETE KK /);
+ assert.match(sql,/nameless_draft/);
 });
 test('Deletion does not leak private Storage path, attempts cleanup and keeps logging',()=>{
  assert.match(db,/async deletePrivate\(path\)/);
