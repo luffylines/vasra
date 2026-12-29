@@ -478,3 +478,16 @@ html[data-theme="dark"] .kk-auth-page[data-view="login"] #kk-login-form .kk-logi
 .kk-id-optional-note{font-size:12px;line-height:1.5;margin:8px 0;color:#5c789b}
 html[data-theme="dark"] .kk-no-id-choice{background:#183657;color:#dcecff;border-color:#40658e}
 html[data-theme="dark"] .kk-id-optional-note,html[data-theme="dark"] .kk-optional-label{color:#b5d2ed}
+
+
+/* 2026-12-29: compact mobile KK auth toolbar and remove the desktop card centering gap. */
+@media(max-width:760px){
+ .kk-auth-page .kk-auth-card{justify-content:flex-start;padding-top:14px}
+ .kk-auth-page .kk-auth-card>.kk-auth-top-actions{
+  position:static;inset:auto;width:100%;margin:0 0 15px;
+  display:flex;align-items:center;justify-content:flex-end;gap:7px
+ }
+ .kk-auth-page .kk-auth-card:has(>.kk-auth-theme-button)>.kk-auth-top-actions{right:auto}
+ .kk-auth-page .kk-auth-card>.kk-auth-icon{margin-top:0}
+ .kk-auth-page .kk-auth-card>.kk-auth-top-actions .vasra-theme-toggle{position:static;inset:auto;margin:0;flex:none}
+}
