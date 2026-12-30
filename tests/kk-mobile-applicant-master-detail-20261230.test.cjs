@@ -6,7 +6,7 @@ const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
 test('Mobile applicant detail can close to a full-height list and reopen by selecting a member',()=>{
  const js=read('dist/kk-staff.js'),css=read('dist/kk-staff.css'),html=read('dist/account.html');
  assert.match(js,/if\(target\.hasAttribute\('data-close-member'\)\)\{[\s\S]*?selectedMemberId=null;[\s\S]*?classList\.add\('kk-no-selection'\)[\s\S]*?renderMemberDetail\(\)/);
- assert.match(js,/if\(target\.dataset\.openMember\)\{[\s\S]*?selectedMemberId=target\.dataset\.openMember;[\s\S]*?displayMembers\(\)/);
+ assert.match(js,/if\(target\.dataset\.openMember\)\{[\s\S]*?selectedMemberId=target\.dataset\.openMember;[\s\S]*?classList\.remove\('kk-no-selection'\)[\s\S]*?displayMembers\(\)/);
  assert.match(css,/\.kk-applications-layout\.kk-no-selection \.kk-applicant-detail\{display:none\}/);
  assert.match(css,/\.kk-applications-layout\.kk-no-selection \.kk-applicants-column\{[\s\S]*?max-height:none/);
  assert.match(css,/\.kk-child-actions button\{[\s\S]*?flex:1 1 0;min-width:0/);

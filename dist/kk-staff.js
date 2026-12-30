@@ -372,7 +372,9 @@
   if(target.dataset.cancelEdit!==undefined){closeChildEditor();return;}
   if(target.dataset.editSection){openChildEditor(target.dataset.editSection);return;}
   if(target.dataset.openMember){
-   selectedMemberId=target.dataset.openMember;detailTab='profile';displayMembers();
+   selectedMemberId=target.dataset.openMember;
+   $('#panel-kk-profiling .kk-applications-layout')?.classList.remove('kk-no-selection');
+   detailTab='profile';displayMembers();
    if(matchMedia('(max-width:950px)').matches)$('#kk-staff-detail')?.scrollIntoView({behavior:'smooth',block:'start'});
    return;
   }
