@@ -63,7 +63,7 @@
    const status=await getApi('google/status');
    if(status.enabled===true){google.href='./api/kk/google/start';google.classList.remove('disabled');google.setAttribute('aria-disabled','false');note.textContent='Google Sign-In is available. SK and KK accounts remain separate.';}
    else note.textContent=status.reason==='callback_domain_mismatch'?
-    'Google callback does not match this preview domain. Use vasra.vercel.app/kk-login or ask the administrator to configure this preview.':
+    'Google callback does not match this preview domain. Use skvasra.app/kk-login or ask the administrator to configure this preview.':
     'Google OAuth is not yet configured for this domain. You can still use email/password.';
   }catch{note.textContent='Hindi ma-check ang Google Sign-In ngayon. Gamitin muna ang email/password.';}
   const query=new URLSearchParams(location.search);

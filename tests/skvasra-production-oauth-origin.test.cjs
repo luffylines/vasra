@@ -49,3 +49,11 @@ test('both old and custom production domains pass the exact trusted-origin allow
  assert.ok(!cfg.allowedOrigins.includes('https://some-preview.vercel.app'));
  assert.ok(!cfg.allowedOrigins.includes('https://fake.skvasra.app'));
 });
+
+
+test('KK review notification links always use the configured production origin, not the request host',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const handler=fs.readFileSync(path.join(__dirname,'..','lib','handler.cjs'),'utf8');
+ assert.match(handler,/sendKKReviewEmail\(\{recipient:applicant\.email,decision:b\.status,\s*origin:cfg\.origin\}\)/);
+ assert.doesNotMatch(handler,/sendKKReviewEmail\(\{recipient:applicant\.email,decision:b\.status,\s*origin:new URL\(request\.url\)\.origin\}\)/);
+});
