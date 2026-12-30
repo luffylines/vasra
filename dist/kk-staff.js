@@ -376,7 +376,13 @@
    if(matchMedia('(max-width:950px)').matches)$('#kk-staff-detail')?.scrollIntoView({behavior:'smooth',block:'start'});
    return;
   }
-  if(target.hasAttribute('data-close-member')){selectedMemberId=null;displayMembers();return;}
+  if(target.hasAttribute('data-close-member')){
+   selectedMemberId=null;
+   const layout=$('#panel-kk-profiling .kk-applications-layout');
+   layout?.classList.add('kk-no-selection');
+   renderMemberDetail();
+   return;
+  }
   if(target.dataset.childTab){detailTab=target.dataset.childTab;renderMemberDetail();return;}
   if(target.hasAttribute('data-delete-profile')){
    const member=selectedMember();
